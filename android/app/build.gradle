@@ -1,0 +1,49 @@
+plugins {
+    id 'com.android.application'
+}
+
+def escapeBuildConfigValue = { String value ->
+    value.replace('\\', '\\\\').replace('"', '\\"')
+}
+
+def launchWebsiteUrl = providers.gradleProperty('LAUNCH_WEBSITE_URL')
+        .orElse(providers.environmentVariable('LAUNCH_WEBSITE_URL'))
+        .orElse('https://inauguration-app-to-site.vercel.app')
+        .get()
+def launchApiToken = providers.gradleProperty('LAUNCH_API_TOKEN')
+        .orElse(providers.environmentVariable('LAUNCH_API_TOKEN'))
+        .orElse('')
+        .get()
+
+android {
+    namespace 'com.hassan.boombutton'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'com.hassan.boombutton'
+        minSdk 24
+        targetSdk 36
+        versionCode 12
+        versionName '1.11'
+        buildConfigField 'String', 'LAUNCH_WEBSITE_URL',
+                "\"${escapeBuildConfigValue(launchWebsiteUrl)}\""
+        buildConfigField 'String', 'LAUNCH_API_TOKEN',
+                "\"${escapeBuildConfigValue(launchApiToken)}\""
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+}
