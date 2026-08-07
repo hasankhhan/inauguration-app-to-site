@@ -1,0 +1,32 @@
+# Website dependencies and builds
+node_modules/
+.next/
+out/
+coverage/
+
+# Environment variables and Vercel state
+.env
+.env.local
+.env.*.local
+.vercel/
+
+# Android and Gradle local state
+android/.gradle/
+android/local.properties
+android/**/build/
+*.jks
+*.keystore
+
+# IDE and operating-system files
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
